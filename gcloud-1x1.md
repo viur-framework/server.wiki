@@ -2,7 +2,8 @@ This is a short wiki page about gcloud SDK handling with ViUR applications.
 
 # Initial
 
-This is only done once for a new App Engine application. The project needs to be created (https://console.cloud.google.com/)[here] before `gcloud app create` can be invoked.
+This is only done once for a new App Engine application. The project needs to be created 
+[here](https://console.cloud.google.com/) before `gcloud app create` can be invoked.
 
 ```
 gcloud app create --project=myproject-viur
