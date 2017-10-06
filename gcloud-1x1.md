@@ -38,7 +38,7 @@ gcloud app deploy -q --project=myproject-viur --version=`date +"%Y-%m-%d"-$USER`
 Sometimes datastore index info needs to be rebuilt or updated. This is also required right after a new app initialization before the app can run properly.
 
 ```
-gcloud app deploy -q --project=myproject-demo index.yaml
+gcloud app deploy -q --project=myproject-viur index.yaml
 ```
 
 Thats it for now! ;-)
