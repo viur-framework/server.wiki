@@ -30,7 +30,7 @@ gcloud app deploy --no-promote -q --project=myproject-viur --version=$USER-dev
 Deploy to live version named after date and username, and promote it. Use this carefully!
 
 ```
-gcloud app deploy -q --project=middletec-viur --version=`date +"%Y-%m-%d"-$USER`
+gcloud app deploy -q --project=myproject-viur --version=`date +"%Y-%m-%d"-$USER`
 ```
 
 ## Updating datastore index
@@ -38,6 +38,7 @@ gcloud app deploy -q --project=middletec-viur --version=`date +"%Y-%m-%d"-$USER`
 Sometimes datastore index info needs to be rebuilt or updated. This is also required right after a new app initialization before the app can run properly.
 
 ```
-gcloud app deploy -q --project=middletec-demo index.yaml
+gcloud app deploy -q --project=myproject-demo index.yaml
 ```
 
+Thats it for now! ;-)
