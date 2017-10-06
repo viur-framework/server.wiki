@@ -1,11 +1,18 @@
 This is a short wiki page about gcloud SDK handling with ViUR applications.
 
-# Initialization
+# Initial
 
 This is only done once for a new App Engine application. The project needs to be created (https://console.cloud.google.com/)[here] before `gcloud app create` can be invoked.
 
 ```
 gcloud app create --project=myproject-viur
+```
+
+Then, deploy the indexes and cron settings with
+
+```
+gcloud app deploy -q --project=myproject-viur index.yaml
+gcloud app deploy -q --project=myproject-viur cron.yaml
 ```
 
 # Deployment
@@ -31,14 +38,6 @@ Deploy to live version named after date and username, and promote it. Use this c
 
 ```
 gcloud app deploy -q --project=myproject-viur --version=`date +"%Y-%m-%d"-$USER`
-```
-
-## Updating datastore index
-
-Sometimes datastore index info needs to be rebuilt or updated. This is also required right after a new app initialization before the app can run properly.
-
-```
-gcloud app deploy -q --project=myproject-viur index.yaml
 ```
 
 Thats it for now! ;-)
