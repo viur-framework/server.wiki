@@ -2,7 +2,7 @@ In modules that inherit from the List prototypes (server.prototypes.list.List), 
 
 The examples on this wiki site refer to the classes and modules provided in the [Training Guide](https://docs.viur.is/latest/training.html) of the ViUR documentation, therefore we make use of the skeleton ``personSkel`` in combination with the module ``Person`` and extend these, but the examples in here can easily be ported to their particular use-cases. The fields we want to filter or order must be configured as ``indexed`` so that they can be involved into a database query: 
 
-skeletons/person.py
+**skeletons/person.py**
 ```python
 class personSkel(Skeleton):
    name = stringBone(descr="Name", required=True, indexed=True)
@@ -23,7 +23,7 @@ Well this is both uncool and bad implemented for security reasons. The referred 
 
 So let's implement the module ``Person`` to behave this way:
 
-modules/person.py
+**modules/person.py**
 ```python
 from server.prototypes import List
 from server.render.html import default as htmlRender
