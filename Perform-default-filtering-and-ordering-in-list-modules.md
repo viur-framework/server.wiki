@@ -46,4 +46,12 @@ class Person(List):
 
 That's it!
 
+Chaning the link from above now to
+
+```html
+<a href="/person/list">Our staff</a>
+```
+
+will give us the exactly same result, with a nicer URL and lesser overload.
+
 A default filtering can also be applied when no other filters are specified using ``query.getFilter()`` and setting a desired filter constraint if the filter is not yet provided.
