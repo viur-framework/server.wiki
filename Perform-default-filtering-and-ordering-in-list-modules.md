@@ -55,3 +55,31 @@ Chaning the link from above now to
 will give us the exactly same result, with a nicer URL and lesser overload.
 
 A default filtering can also be applied when no other filters are specified using ``query.getFilter()`` and setting a desired filter constraint if the filter is not yet provided.
+
+# When working with dates
+
+Let's have another example, where the default behavior should be ordering the persons by birthdate, given the following example skeleton:
+
+**skeletons/person.py**
+```python
+class personSkel(Skeleton):
+   name = stringBone(descr="Name", required=True, indexed=True)
+   birthdate = dateBone(descr="Birthdate", indexed=True)
+```
+
+Surely this can be resolved by calling ``/person/list?orderby=birthdate`` or by setting the birthdate default order like the way above. But what if we want to have ``/person/list?orderby=birthdate&orderdir=1`` as the desired default behavor? Here, we have to specifiy the order directly in the ``query.order()`` call:
+
+**modules/person.py**
+```python
+from server import db
+from server.prototypes import List
+
+class Person(List):
+
+   def listFilter(self, query):
+      # Set default order
+      if not query.getOrders():
+         query.order(("birthdate", db.DESCENDING))
+
+      return query
+```
