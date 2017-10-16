@@ -41,4 +41,14 @@ Deploy to live version named after date and username, and promote it. Use this c
 gcloud app deploy -q --project=myproject-viur --version=`date +"%Y-%m-%d"-$USER`
 ```
 
+# Datastore
+
+## Rebuild datastore indexes
+
+Completely rebuild datastore indexes, according to index.yaml:
+
+```
+gcloud datastore cleanup-indexes -q --project=myproject-viur index.yaml
+```
+
 Thats it for now! ;-)
