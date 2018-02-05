@@ -4,6 +4,6 @@
 
 Do it this way, using the dateTime() function returning Python's `datetime.datetime`.
 
-```jinja2
+```html
 <div>Copyright © 2006-{{ dateTime().now().strftime("%Y") }} by Author</div>
 ```
