@@ -26,7 +26,7 @@ def clearAll(self, cursor = None, *args, **kwargs):
         return "<html>0</html>"
 ```
 Alternatively, when running on huge record sets, the task may be run deferred. This is the method used under these circumstances. Watch out for the different access control mechanism used here. Above, the listFilter() is used, in this case, no listFilter() is used but the user has to be logged in and the "root"-flag is required to kick-off the request.
-```
+```python
 @exposed
 def clearAll(self, *args, **kwargs):
     cuser = utils.getCurrentUser()
