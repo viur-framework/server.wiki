@@ -1,5 +1,39 @@
 This is a short wiki page about gcloud SDK handling with ViUR applications.
 
+# Installation
+
+To install Google Cloud SDK, follow the instructions at https://cloud.google.com/sdk/.
+After installation, do
+
+```bash
+gcloud components install app-engine-python app-engine-python-extras cloud-datastore-emulator
+```
+
+To make the older "Python SDK for Google App Engine" available, modify your .bashrc (or other shell resource script) and add the following lines:
+
+```bash
+####################
+# Google Cloud SDK #
+####################
+
+GCLOUDSDKPATH="/home/neo/bin/google-cloud-sdk"
+
+# The next line updates PATH for the Google Cloud SDK.
+if [ -f "$GCLOUDSDKPATH/path.bash.inc" ]
+then
+        source "$GCLOUDSDKPATH/path.bash.inc"
+fi
+
+# The next line enables shell command completion for gcloud.
+if [ -f "$GCLOUDSDKPATH/completion.bash.inc" ]
+then
+        source "$GCLOUDSDKPATH/completion.bash.inc"
+fi
+
+# The next line adds the original AppEngine Python SDK to the PATH
+export PATH="$GCLOUDSDKPATH/platform/google_appengine:$PATH"
+```
+
 # Initial
 
 This is only done once for a new App Engine application. The project needs to be created 
