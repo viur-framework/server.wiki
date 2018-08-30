@@ -34,10 +34,12 @@ fi
 export PATH="$GCLOUDSDKPATH/platform/google_appengine:$PATH"
 ```
 
-# Initial
+# Project maintenance
 
-This is only done once for a new App Engine application. The project needs to be created 
-[here](https://console.cloud.google.com/) before `gcloud app create` can be invoked.
+## Initialization
+
+This is only done once for a new App Engine project. The project needs to be created 
+[here](https://console.cloud.google.com/) first before `gcloud app create` can be invoked.
 
 ```
 gcloud app create --project=myproject-viur
@@ -50,17 +52,20 @@ gcloud app deploy -q --project=myproject-viur index.yaml
 gcloud app deploy -q --project=myproject-viur cron.yaml
 ```
 
-# Deployment
+## Deployment
 
-Deployment is done using `gcloud app deploy`:
+Deployment is done using `gcloud app deploy`.
 
-## Basic deployment
+### Basic deployment of the application
+
+This is usually done in the `deploy/` or `appengine/` folder of the ViUR project.
+
 ```
 gcloud app deploy --project=myproject-viur --no-promote
 ```
 Automatically deploys to a new version without promotion.
 
-## Shortcuts
+### Shortcuts
 
 Some shortcuts for easier handling. They do *not* ask for confirmation and provide an automatic version naming schema.
 
@@ -75,9 +80,9 @@ Deploy to live version named after date and username, and promote it. Use this c
 gcloud app deploy -q --project=myproject-viur --version=`date +"%Y-%m-%d"-$USER`
 ```
 
-# Datastore
+## Datastore
 
-## Rebuild datastore indexes
+### Rebuild datastore indexes
 
 Completely rebuild datastore indexes, according to index.yaml:
 
