@@ -16,7 +16,7 @@ To make the older "Python SDK for Google App Engine" available, modify your .bas
 # Google Cloud SDK #
 ####################
 
-GCLOUDSDKPATH="/home/neo/bin/google-cloud-sdk"
+GCLOUDSDKPATH="/opt/google-cloud-sdk" # or wherever you've installed it to...
 
 # The next line updates PATH for the Google Cloud SDK.
 if [ -f "$GCLOUDSDKPATH/path.bash.inc" ]
