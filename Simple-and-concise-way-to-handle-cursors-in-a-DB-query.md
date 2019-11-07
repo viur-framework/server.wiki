@@ -1,4 +1,4 @@
-Our documentation has a different example right now, where the query is run in a seperate method. If we want to run a query inside of a method, here is a simple way to pass a cursor:
+Our documentation has a [different example](https://docs.viur.is/latest/training_datamng.html#queries-and-cursors) right now, where the query is run in a seperate method. If we want to run a query inside of a method, here is a simple way to pass a cursor:
 
 ```python	
 def getExampleEntries(self, *args, **kwargs):
