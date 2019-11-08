@@ -7,6 +7,7 @@ def getExampleEntries(self, *args, **kwargs):
 
     # initialize cursor as None
     cursor = None
+    ret = []
 
     # while query is running
     while True:
@@ -19,9 +20,10 @@ def getExampleEntries(self, *args, **kwargs):
 
         # if we are still running, there must be a cursor to pass and continue with next chunk
         cursor = query.getCursor()
+        ret.extend(res)
 
     # return our query results
-    return res
+    return ret
 ```
 
 This is a concise way to handle queries with more than 99 results
